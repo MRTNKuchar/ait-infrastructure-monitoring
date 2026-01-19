@@ -1,0 +1,41 @@
+# Credentials a citlivé soubory
+*.key
+*.pem
+*.crt
+*_credentials.txt
+*.secret
+.env
+
+# Backup soubory
+*.backup
+*.bak
+*.old
+*~
+
+# Log soubory
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+tmp/
+temp/
+*.tmp

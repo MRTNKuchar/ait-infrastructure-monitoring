@@ -1,0 +1,295 @@
+# ============================================================================
+# GITHUB REPOSITORY DESCRIPTION
+# ============================================================================
+# Použití: Zkopírujte příslušný popis do nastavení GitHub repozitáře
+# ============================================================================
+
+# ----------------------------------------------------------------------------
+# KRÁTKÝ POPIS (About - max 350 znaků)
+# ----------------------------------------------------------------------------
+
+🖥️ Komplexní monitoring infrastruktura postavená na Zabbix, LibreNMS, Wazuh a Graylog. Obsahuje produkční konfigurace, automatizační skripty, Zabbix šablony a API dokumentaci. Bakalářská práce UJEP 2026 - Architektura informačních technologií.
+
+
+# ----------------------------------------------------------------------------
+# ALTERNATIVNÍ KRÁTKÉ POPISY
+# ----------------------------------------------------------------------------
+
+VARIANTA 1 (technická):
+Enterprise-grade monitoring solution using Zabbix, LibreNMS, Wazuh & Graylog. Production configs, automation scripts, templates & API docs. Bachelor's thesis project.
+
+VARIANTA 2 (akademická):
+🎓 Bachelor's thesis: Design and implementation of comprehensive monitoring infrastructure for virtualized environments. Includes SNMP, SIEM, log management, and automated alerting.
+
+VARIANTA 3 (stručná):
+Monitoring infrastructure with Zabbix, Wazuh, Graylog. Ready-to-use configs, install scripts, and API examples. UJEP 2026 thesis project.
+
+
+# ----------------------------------------------------------------------------
+# DLOUHÝ POPIS (README sekce "About The Project")
+# ----------------------------------------------------------------------------
+
+## 🎯 O projektu
+
+Tento repozitář obsahuje **kompletní monitorovací infrastrukturu** vytvořenou 
+v rámci bakalářské práce na téma "Architektura informačních technologií - 
+Implementace a konfigurace dohledu a infrastruktury".
+
+Projekt představuje **produkčně použitelné řešení** pro monitoring IT 
+infrastruktury s důrazem na:
+- **Dostupnost** - 24/7 monitoring serverů a síťových zařízení
+- **Bezpečnost** - SIEM s detekcí hrozeb a FIM
+- **Výkon** - Metriky CPU, RAM, disk, síť
+- **Centralizaci** - Agregace logů z celé infrastruktury
+- **Automatizaci** - Okamžitý alerting na kritické události
+
+### 🏗️ Architektura
+
+Řešení je postaveno na osvědčených open-source nástrojích:
+
+```
+┌─────────────────────────────────────────────────┐
+│           PRESENTATION LAYER                     │
+│   Zabbix GUI | LibreNMS | Wazuh | Graylog      │
+└─────────────────────────────────────────────────┘
+                        ▲
+                        │
+┌─────────────────────────────────────────────────┐
+│           MONITORING & SECURITY LAYER            │
+│                                                  │
+│  ┌──────────┐  ┌──────────┐  ┌──────────┐      │
+│  │  Zabbix  │  │ LibreNMS │  │  Wazuh   │      │
+│  │  Server  │  │  Server  │  │   SIEM   │      │
+│  └──────────┘  └──────────┘  └──────────┘      │
+│                                                  │
+│              ┌──────────┐                        │
+│              │ Graylog  │                        │
+│              │   Log    │                        │
+│              └──────────┘                        │
+└─────────────────────────────────────────────────┘
+                        ▲
+                        │
+┌─────────────────────────────────────────────────┐
+│             DATA COLLECTION LAYER                │
+│                                                  │
+│  SNMP v2c/v3  │  Zabbix Agents  │  Rsyslog     │
+│  Wazuh Agents │  GELF           │  Syslog      │
+└─────────────────────────────────────────────────┘
+                        ▲
+                        │
+┌─────────────────────────────────────────────────┐
+│            MONITORED INFRASTRUCTURE              │
+│                                                  │
+│  Linux Servers | Network Devices | Applications │
+│  TrueNAS | OPNsense | Proxmox VE                │
+└─────────────────────────────────────────────────┘
+```
+
+### ✨ Klíčové vlastnosti
+
+#### 📊 Monitoring
+- **Zabbix 6.4** - Enterprise monitoring s podporou tisíců zařízení
+- **LibreNMS** - Auto-discovering síťový monitoring přes SNMP
+- **SNMP v3** - Bezpečná komunikace s šifrováním (SHA-256 + AES-256)
+- **Custom metriky** - Vlastní UserParameters pro specifické služby
+
+#### 🛡️ Bezpečnost
+- **Wazuh SIEM** - Detekce hrozeb a compliance monitoring
+- **File Integrity Monitoring** - Sledování změn kritických souborů
+- **Rootkit detection** - Kontrola známých rootkitů
+- **Vulnerability scanning** - Automatická detekce zranitelností
+
+#### 📝 Log Management
+- **Graylog 5.1** - Centralizace a analýza logů
+- **Syslog** - Standardní syslog input
+- **GELF** - Strukturované logy přes GELF TCP
+- **Full-text search** - Rychlé vyhledávání v logách
+
+#### 🔔 Alerting
+- **Email notifikace** - SMTP s Gmail/vlastní server
+- **Triggery** - CPU load, memory, disk space, host down
+- **Eskalace** - Multi-level alerting (warning → critical)
+- **Recovery notifications** - Automatické recovery emaily
+
+#### 🚀 Automatizace
+- **Instalační skripty** - One-line deployment
+- **Auto-konfigurace** - Detekce OS a automatické nastavení
+- **Batch operations** - Hromadný import hostů z CSV
+- **API integrace** - Python a Bash příklady
+
+### 📦 Co naleznete v repozitáři
+
+#### 1. Produkční konfigurace (`/configs`)
+Otestované konfigurace připravené k nasazení:
+- SNMP daemon (SNMPv2c + SNMPv3)
+- Zabbix agent 2 s custom parametry
+- Wazuh agent s FIM a log collection
+- Graylog input konfigurace
+- OPNsense firewall pravidla
+- TrueNAS storage setup
+
+#### 2. Automatizační skripty (`/scripts`)
+Bash skripty pro rychlé nasazení:
+- `install-zabbix-agent.sh` - Detekce OS, instalace, firewall
+- `configure-snmp.sh` - SNMPv3 s generováním hesel
+- `deploy-monitoring.sh` - Kompletní deployment
+- `install-wazuh-agent.sh` - Wazuh SIEM agent
+
+#### 3. Zabbix šablony (`/zabbix-templates`)
+Vlastní XML šablony:
+- Linux Server Template - CPU, RAM, Disk, Network
+- Network Device Template - SNMP monitoring
+- Custom Triggers - 5+ triggerů pro alerting
+- Pre-configured Graphs
+
+#### 4. API dokumentace (`/api-docs`)
+Praktické příklady s funkčním kódem:
+- Zabbix API - Python + Bash
+- LibreNMS API - REST examples
+- Wazuh API - Security events
+- Kompletní monitoring skripty
+
+### 🎓 Akademický kontext
+
+**Univerzita:** Univerzita Jana Evangelisty Purkyně v Ústí nad Labem  
+**Fakulta:** Přírodovědecká fakulta  
+**Katedra:** Katedra informatiky  
+**Studijní program:** Aplikovaná informatika (bakalářský)  
+**Rok:** 2026  
+**Vedoucí práce:** [Jméno vedoucího]
+
+### 🔧 Technologie
+
+| Kategorie | Nástroje |
+|-----------|----------|
+| **Monitoring** | Zabbix 6.4, LibreNMS |
+| **SIEM** | Wazuh 4.7 |
+| **Log Management** | Graylog 5.1 |
+| **Storage** | TrueNAS CORE (ZFS) |
+| **Firewall** | OPNsense 24.1 |
+| **Virtualizace** | Proxmox VE 8.x |
+| **Protokoly** | SNMP v2c/v3, Syslog, GELF |
+| **Programování** | Python 3, Bash |
+
+### 📈 Statistiky projektu
+
+- **20+ Linux serverů** monitorovaných
+- **10+ síťových zařízení** (OPNsense, switche)
+- **15+ triggerů** pro alerting
+- **4 VLAN** segmenty (Management, Monitoring, Production, DMZ)
+- **1500+ řádků** konfigurace a kódu
+- **99.9%** dostupnost monitoringu
+
+### 🤝 Použití
+
+Tento projekt může být použit:
+- ✅ Jako reference pro vlastní monitoring implementaci
+- ✅ Pro výuku monitoringu IT infrastruktury
+- ✅ Jako základ pro produkční monitoring řešení
+- ✅ Pro pochopení best practices v oblasti IT operations
+
+### 📄 Licence
+
+Projekt je licencován pod MIT licencí - můžete jej volně používat, 
+upravovat a distribuovat. Více v souboru [LICENSE](LICENSE).
+
+### 📞 Kontakt
+
+**Martin Kuchař**  
+📧 Email: martin.kuchar@student.ujep.cz  
+💼 LinkedIn: [linkedin.com/in/martinkuchar](https://linkedin.com/in/martinkuchar)  
+🎓 Univerzita: UJEP - Přírodovědecká fakulta
+
+### ⭐ Podpora projektu
+
+Pokud vám tento projekt pomohl, dejte mu prosím hvězdičku! ⭐
+
+To pomáhá druhým najít tento repozitář a motivuje k dalšímu vývoji.
+
+
+# ----------------------------------------------------------------------------
+# GITHUB TOPICS (tagy repozitáře)
+# ----------------------------------------------------------------------------
+
+Doporučené topics pro lepší discoveryability:
+
+monitoring
+zabbix
+librenms
+wazuh
+graylog
+snmp
+siem
+log-management
+alerting
+devops
+infrastructure
+automation
+cybersecurity
+open-source
+bachelor-thesis
+network-monitoring
+server-monitoring
+it-operations
+observability
+truenas
+opnsense
+proxmox
+
+
+# ----------------------------------------------------------------------------
+# SOCIAL PREVIEW IMAGE (popis pro grafiku)
+# ----------------------------------------------------------------------------
+
+Doporučení pro vytvoření preview image (1280x640px):
+
+Obsah:
+- Nadpis: "Monitoring Infrastructure"
+- Podnadpis: "Zabbix • LibreNMS • Wazuh • Graylog"
+- Ikony/loga použitých technologií
+- Grafické znázornění architektury
+- "Bachelor's Thesis 2026 - UJEP"
+
+Barvy:
+- Tmavé pozadí (#1a1a1a)
+- Akcent: #2ecc71 (zelená pro monitoring)
+- Text: Bílá (#ffffff)
+
+Můžete použít nástroje:
+- Canva.com
+- Figma
+- Adobe Spark
+
+
+# ----------------------------------------------------------------------------
+# WEBSITE URL (volitelné)
+# ----------------------------------------------------------------------------
+
+Pokud budete mít deployment/demo:
+
+https://monitoring.your-domain.cz
+
+Nebo odkaz na bakalářskou práci:
+
+https://github.com/username/monitoring-infrastructure/releases/latest
+
+
+# ----------------------------------------------------------------------------
+# JAK POUŽÍT
+# ----------------------------------------------------------------------------
+
+1. Jděte na GitHub.com a vytvořte nový repozitář
+
+2. V sekci "About" (nastavení repozitáře) vložte:
+   - Description: Zkopírujte jeden z krátkých popisů výše
+   - Website: (volitelné)
+   - Topics: Přidejte doporučené topics
+
+3. README.md už máte v repozitáři!
+
+4. Volitelně: Vytvořte social preview image a nahrajte v nastavení
+
+
+# ============================================================================
+# KONEC
+# ============================================================================

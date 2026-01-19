@@ -1,0 +1,287 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<zabbix_export>
+    <version>6.4</version>
+    <date>2026-01-19T00:00:00Z</date>
+    <groups>
+        <group>
+            <uuid>7df96b18c230490a9a0a9e2307226338</uuid>
+            <name>Templates/Operating systems</name>
+        </group>
+    </groups>
+    <templates>
+        <template>
+            <uuid>001e8c3bf04f47519d8e8c2c40c6b5aa</uuid>
+            <template>Custom Linux Server Template</template>
+            <name>Custom Linux Server Template - UJEP</name>
+            <description>Vlastní šablona pro monitoring Linux serverů
+- CPU utilization a load average
+- Memory usage (RAM + Swap)
+- Disk space monitoring
+- Network traffic
+- Process monitoring
+- Custom triggers pro alerting
+
+Autor: Martin Kuchař
+Bakalářská práce - UJEP 2026</description>
+            <groups>
+                <group>
+                    <name>Templates/Operating systems</name>
+                </group>
+            </groups>
+            <items>
+                <!-- CPU Items -->
+                <item>
+                    <uuid>cpu01000000000000000000000000001</uuid>
+                    <name>CPU Load Average (1 min)</name>
+                    <type>ZABBIX_ACTIVE</type>
+                    <key>system.cpu.load[percpu,avg1]</key>
+                    <delay>60s</delay>
+                    <history>7d</history>
+                    <value_type>FLOAT</value_type>
+                    <units>load</units>
+                    <description>CPU load average za poslední 1 minutu</description>
+                </item>
+                <item>
+                    <uuid>cpu01000000000000000000000000005</uuid>
+                    <name>CPU Load Average (5 min)</name>
+                    <type>ZABBIX_ACTIVE</type>
+                    <key>system.cpu.load[percpu,avg5]</key>
+                    <delay>60s</delay>
+                    <history>7d</history>
+                    <value_type>FLOAT</value_type>
+                    <units>load</units>
+                </item>
+                <item>
+                    <uuid>cpu01000000000000000000000000015</uuid>
+                    <name>CPU Load Average (15 min)</name>
+                    <type>ZABBIX_ACTIVE</type>
+                    <key>system.cpu.load[percpu,avg15]</key>
+                    <delay>60s</delay>
+                    <history>7d</history>
+                    <value_type>FLOAT</value_type>
+                    <units>load</units>
+                </item>
+                <item>
+                    <uuid>cpu02000000000000000000000000001</uuid>
+                    <name>CPU Utilization (%)</name>
+                    <type>ZABBIX_ACTIVE</type>
+                    <key>system.cpu.util</key>
+                    <delay>60s</delay>
+                    <history>7d</history>
+                    <value_type>FLOAT</value_type>
+                    <units>%</units>
+                    <description>Celkové využití CPU v procentech</description>
+                </item>
+                
+                <!-- Memory Items -->
+                <item>
+                    <uuid>mem01000000000000000000000000001</uuid>
+                    <name>Memory Total</name>
+                    <type>ZABBIX_ACTIVE</type>
+                    <key>vm.memory.size[total]</key>
+                    <delay>3600s</delay>
+                    <history>7d</history>
+                    <value_type>UINT64</value_type>
+                    <units>B</units>
+                </item>
+                <item>
+                    <uuid>mem02000000000000000000000000001</uuid>
+                    <name>Memory Available</name>
+                    <type>ZABBIX_ACTIVE</type>
+                    <key>vm.memory.size[available]</key>
+                    <delay>60s</delay>
+                    <history>7d</history>
+                    <value_type>UINT64</value_type>
+                    <units>B</units>
+                </item>
+                <item>
+                    <uuid>mem03000000000000000000000000001</uuid>
+                    <name>Memory Utilization (%)</name>
+                    <type>CALCULATED</type>
+                    <key>vm.memory.util</key>
+                    <delay>60s</delay>
+                    <history>7d</history>
+                    <value_type>FLOAT</value_type>
+                    <units>%</units>
+                    <params>(last(//vm.memory.size[total])-last(//vm.memory.size[available]))/last(//vm.memory.size[total])*100</params>
+                </item>
+                
+                <!-- Disk Items -->
+                <item>
+                    <uuid>disk01000000000000000000000000001</uuid>
+                    <name>Disk / - Total Space</name>
+                    <type>ZABBIX_ACTIVE</type>
+                    <key>vfs.fs.size[/,total]</key>
+                    <delay>3600s</delay>
+                    <history>7d</history>
+                    <value_type>UINT64</value_type>
+                    <units>B</units>
+                </item>
+                <item>
+                    <uuid>disk02000000000000000000000000001</uuid>
+                    <name>Disk / - Free Space</name>
+                    <type>ZABBIX_ACTIVE</type>
+                    <key>vfs.fs.size[/,free]</key>
+                    <delay>300s</delay>
+                    <history>7d</history>
+                    <value_type>UINT64</value_type>
+                    <units>B</units>
+                </item>
+                <item>
+                    <uuid>disk03000000000000000000000000001</uuid>
+                    <name>Disk / - Used Space (%)</name>
+                    <type>ZABBIX_ACTIVE</type>
+                    <key>vfs.fs.size[/,pused]</key>
+                    <delay>300s</delay>
+                    <history>7d</history>
+                    <value_type>FLOAT</value_type>
+                    <units>%</units>
+                </item>
+                
+                <!-- Network Items -->
+                <item>
+                    <uuid>net01000000000000000000000000001</uuid>
+                    <name>Network Interface eth0 - Incoming Traffic</name>
+                    <type>ZABBIX_ACTIVE</type>
+                    <key>net.if.in[eth0]</key>
+                    <delay>60s</delay>
+                    <history>7d</history>
+                    <value_type>UINT64</value_type>
+                    <units>bps</units>
+                    <preprocessing>
+                        <step>
+                            <type>CHANGE_PER_SECOND</type>
+                        </step>
+                        <step>
+                            <type>MULTIPLIER</type>
+                            <params>8</params>
+                        </step>
+                    </preprocessing>
+                </item>
+                <item>
+                    <uuid>net02000000000000000000000000001</uuid>
+                    <name>Network Interface eth0 - Outgoing Traffic</name>
+                    <type>ZABBIX_ACTIVE</type>
+                    <key>net.if.out[eth0]</key>
+                    <delay>60s</delay>
+                    <history>7d</history>
+                    <value_type>UINT64</value_type>
+                    <units>bps</units>
+                    <preprocessing>
+                        <step>
+                            <type>CHANGE_PER_SECOND</type>
+                        </step>
+                        <step>
+                            <type>MULTIPLIER</type>
+                            <params>8</params>
+                        </step>
+                    </preprocessing>
+                </item>
+                
+                <!-- System Items -->
+                <item>
+                    <uuid>sys01000000000000000000000000001</uuid>
+                    <name>System Uptime</name>
+                    <type>ZABBIX_ACTIVE</type>
+                    <key>system.uptime</key>
+                    <delay>600s</delay>
+                    <history>7d</history>
+                    <value_type>UINT64</value_type>
+                    <units>uptime</units>
+                </item>
+                <item>
+                    <uuid>sys02000000000000000000000000001</uuid>
+                    <name>ICMP Ping</name>
+                    <type>SIMPLE</type>
+                    <key>icmpping</key>
+                    <delay>60s</delay>
+                    <history>7d</history>
+                    <value_type>UINT64</value_type>
+                    <description>0 - nedostupný, 1 - dostupný</description>
+                </item>
+            </items>
+            
+            <triggers>
+                <!-- High CPU Load -->
+                <trigger>
+                    <uuid>trig01000000000000000000000000001</uuid>
+                    <expression>avg(/Custom Linux Server Template/system.cpu.load[percpu,avg15],5m)>3</expression>
+                    <name>High CPU Load on {HOST.NAME}</name>
+                    <priority>WARNING</priority>
+                    <description>CPU load average je nad 3.0 po dobu 5 minut.
+Aktuální hodnota: {ITEM.LASTVALUE}</description>
+                </trigger>
+                
+                <!-- Critical CPU Load -->
+                <trigger>
+                    <uuid>trig02000000000000000000000000001</uuid>
+                    <expression>avg(/Custom Linux Server Template/system.cpu.load[percpu,avg15],5m)>5</expression>
+                    <priority>HIGH</priority>
+                    <name>Critical CPU Load on {HOST.NAME}</name>
+                    <description>KRITICKÁ CPU zátěž! Load average nad 5.0</description>
+                </trigger>
+                
+                <!-- High Memory Usage -->
+                <trigger>
+                    <uuid>trig03000000000000000000000000001</uuid>
+                    <expression>min(/Custom Linux Server Template/vm.memory.util,5m)>85</expression>
+                    <priority>WARNING</priority>
+                    <name>High Memory Usage on {HOST.NAME}</name>
+                    <description>Využití paměti nad 85% po dobu 5 minut</description>
+                </trigger>
+                
+                <!-- Critical Disk Space -->
+                <trigger>
+                    <uuid>trig04000000000000000000000000001</uuid>
+                    <expression>last(/Custom Linux Server Template/vfs.fs.size[/,pused])>90</expression>
+                    <priority>HIGH</priority>
+                    <name>Critical Disk Space on {HOST.NAME}</name>
+                    <description>Volné místo na / je méně než 10%!
+Aktuálně použito: {ITEM.LASTVALUE}%</description>
+                </trigger>
+                
+                <!-- Host Unreachable -->
+                <trigger>
+                    <uuid>trig05000000000000000000000000001</uuid>
+                    <expression>max(/Custom Linux Server Template/icmpping,#3)=0</expression>
+                    <priority>DISASTER</priority>
+                    <name>Host {HOST.NAME} is unreachable</name>
+                    <description>Server neodpovídá na ICMP ping po 3 pokusy.
+Možný výpadek sítě nebo serveru!</description>
+                </trigger>
+            </triggers>
+            
+            <graphs>
+                <graph>
+                    <uuid>graph01000000000000000000000000001</uuid>
+                    <name>CPU Load Average</name>
+                    <graph_items>
+                        <graph_item>
+                            <color>1A7C11</color>
+                            <item>
+                                <host>Custom Linux Server Template</host>
+                                <key>system.cpu.load[percpu,avg1]</key>
+                            </item>
+                        </graph_item>
+                        <graph_item>
+                            <sortorder>1</sortorder>
+                            <color>F63100</color>
+                            <item>
+                                <host>Custom Linux Server Template</host>
+                                <key>system.cpu.load[percpu,avg5]</key>
+                            </item>
+                        </graph_item>
+                        <graph_item>
+                            <sortorder>2</sortorder>
+                            <color>2774A4</color>
+                            <item>
+                                <host>Custom Linux Server Template</host>
+                                <key>system.cpu.load[percpu,avg15]</key>
+                            </item>
+                        </graph_item>
+                    </graph_items>
+                </graph>
+            </graphs>
+        </template>
+    </templates>
+</zabbix_export>
